@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CPA一轮冲刺</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft YaHei","PingFang SC","Helvetica Neue",sans-serif}
+body{background:linear-gradient(135deg,#e8eaf6 0%,#f5f5f5 100%);color:#222;padding-bottom:40px;min-height:100vh}
+.top-bar{background:linear-gradient(135deg,#0d1b66 0%,#1a237e 30%,#283593 60%,#3949ab 100%);color:#fff;padding:22px 30px;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+.top-bar h1{font-size:28px;font-weight:800;letter-spacing:3px;margin-bottom:4px}
+.top-bar .sub{font-size:14px;font-weight:500;opacity:.8}
+.top-bar .cd{font-size:14px;font-weight:600;margin-top:8px;background:rgba(255,255,255,.18);display:inline-block;padding:5px 18px;border-radius:24px;letter-spacing:.5px}
+.container{max-width:1100px;margin:0 auto;padding:18px}
+.section{background:#fff;border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.section h2{font-size:17px;font-weight:700;color:#0d1b66;margin-bottom:14px;padding-bottom:10px;border-bottom:2.5px solid #e8eaf6;display:flex;align-items:center;gap:10px}
+.progress-wrap{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.progress-bar{flex:1;height:24px;background:#e0e0e0;border-radius:14px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.1)}
+.progress-fill{height:100%;background:linear-gradient(90deg,#1b5e20,#43a047,#66bb6a);border-radius:14px;transition:width .7s;box-shadow:0 0 8px rgba(67,160,71,.3)}
+.progress-text{font-size:18px;font-weight:700;min-width:80px;text-align:right;color:#0d1b66}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:0}
+.stat-card{text-align:center;padding:16px 8px;background:linear-gradient(180deg,#fafafa,#f0f2f5);border-radius:12px;border:1px solid #e8eaf6;transition:transform .15s}
+.stat-card:hover{transform:translateY(-2px)}
+.stat-card .num{font-size:28px;font-weight:800;color:#0d1b66;letter-spacing:-.5px}
+.stat-card.g .num{color:#1b5e20}.stat-card.o .num{color:#bf360c}.stat-card.r .num{color:#b71c1c}
+.stat-card .lb{font-size:13px;font-weight:600;color:#888;margin-top:4px;letter-spacing:.3px}
+.tab-bar{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.tab-btn{padding:10px 22px;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;background:#e0e0e0;color:#555;transition:all .2s;white-space:nowrap;letter-spacing:.5px}
+.tab-btn:hover{background:#d0d0d0;transform:translateY(-1px)}
+.tab-btn.active{background:linear-gradient(135deg,#1a237e,#3949ab);color:#fff;box-shadow:0 3px 10px rgba(26,35,126,.3)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+/* Chapter table */
+.ct{width:100%;border-collapse:collapse;font-size:14px}
+.ct th{background:#0d1b66;color:#fff;padding:10px 8px;text-align:center;font-size:13px;font-weight:700;letter-spacing:.5px}
+.ct td{padding:9px 8px;text-align:center;border-bottom:1px solid #f0f0f0;font-weight:500}
+.ct tr:hover{background:#f5f5ff}
+.ct .seco{background:#e8f5e9}.ct .sstr{background:#fff8e1}
+.st-btn{padding:5px 14px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;border:none;letter-spacing:.3px;transition:all .15s}
+.st-btn:hover{transform:scale(1.04);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.sd{background:#2e7d32;color:#fff}.si{background:#f57f17;color:#fff}.sn{background:#bdbdbd;color:#fff}
+.dt-input{width:52px;padding:5px 4px;border:1.5px solid #bdbdbd;border-radius:6px;font-size:13px;font-weight:600;text-align:center;background:transparent;outline:none;color:#333}
+.dt-input:focus{border-color:#1a237e;background:#fff;box-shadow:0 0 0 2px rgba(26,35,126,.12)}
+
+/* Tasks */
+.task-input-row{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.task-input-row input[type=text]{flex:1;min-width:160px;padding:10px 14px;border:2px solid #e0e0e0;border-radius:10px;font-size:14px;font-weight:500;outline:none;transition:border .2s}
+.task-input-row input:focus{border-color:#1a237e}
+.task-input-row select{padding:10px 14px;border:2px solid #e0e0e0;border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;outline:none}
+.task-input-row select:focus{border-color:#1a237e}
+.task-input-row button{padding:10px 22px;border:none;border-radius:10px;background:linear-gradient(135deg,#1a237e,#3949ab);color:#fff;font-weight:700;cursor:pointer;font-size:14px;box-shadow:0 2px 8px rgba(26,35,126,.25)}
+.task-input-row button:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(26,35,126,.3)}
+.task-list{list-style:none}
+.task-item{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid #f0f0f0;transition:background .15s;font-size:14px;font-weight:500}
+.task-item:hover{background:#f5f5ff;border-radius:6px}
+.task-item .cb{width:20px;height:20px;cursor:pointer;accent-color:#2e7d32;flex-shrink:0}
+.task-item .tag{font-size:11px;font-weight:600;padding:2px 10px;border-radius:6px;color:#fff;white-space:nowrap;flex-shrink:0}
+.tag-eco{background:#2e7d32}.tag-strat{background:#e65100}
+.task-item .del-btn{background:none;border:none;color:#e53935;cursor:pointer;font-size:18px;padding:2px;margin-left:auto;opacity:.4;flex-shrink:0}
+.task-item .del-btn:hover{opacity:1}
+.task-item.done .task-text{text-decoration:line-through;color:#9e9e9e}
+.task-date-group{margin-bottom:14px}
+.task-date-group .date-label{font-size:13px;font-weight:700;color:#0d1b66;padding:6px 0;border-bottom:2px dashed #e0e0e0;margin-bottom:6px}
+
+/* Calendar */
+.dg{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.dc{border:2.5px solid #e0e0e0;border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;transition:all .2s;min-height:85px;position:relative;background:#fff}
+.dc:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.dc.td{border-color:#1a237e;background:#e8eaf6;box-shadow:0 0 0 2px rgba(26,35,126,.15)}
+.dc.dn{background:#e8f5e9;border-color:#2e7d32}
+.dc .d{font-size:15px;font-weight:700}.dc .w{font-size:11px;font-weight:600;color:#888;margin-top:2px}
+.dc .sm{font-size:10px;font-weight:600;color:#444;margin-top:5px;line-height:1.3}
+.dc .ck{position:absolute;top:3px;right:6px;font-size:18px}
+
+/* Timer */
+.ts{text-align:center}
+.tdsp{font-size:72px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:5px;color:#0d1b66;margin:10px 0;font-family:"Courier New",monospace;text-shadow:0 2px 8px rgba(13,27,102,.08)}
+.tc{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.tbtn{padding:12px 30px;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;min-width:90px;letter-spacing:.5px;transition:all .15s}
+.tbtn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.tbtn.st{background:linear-gradient(135deg,#2e7d32,#43a047);color:#fff}
+.tbtn.re{background:linear-gradient(135deg,#616161,#757575);color:#fff}
+.tm{display:flex;gap:8px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
+.tmb{padding:8px 20px;border:2.5px solid #ddd;border-radius:20px;font-size:14px;font-weight:600;cursor:pointer;background:#fff;color:#555;transition:all .2s}
+.tmb:hover{border-color:#1a237e;color:#1a237e}
+.tmb.active{border-color:#1a237e;color:#fff;background:linear-gradient(135deg,#1a237e,#3949ab);font-weight:700;box-shadow:0 2px 8px rgba(26,35,126,.25)}
+.ti{display:flex;gap:8px;justify-content:center;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.ti label{font-size:13px;font-weight:600;color:#555}
+.ti input{width:58px;padding:7px;text-align:center;border:2px solid #ddd;border-radius:8px;font-size:15px;font-weight:600;outline:none}
+.ti input:focus{border-color:#1a237e}
+.timer-task-row{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.timer-task-row > div:first-child{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.timer-task-row input[type=text]{flex:1;padding:10px 14px;border:2px solid #e0e0e0;border-radius:10px;font-size:14px;font-weight:500;outline:none;transition:border .2s;min-width:180px}
+.timer-task-row input:focus{border-color:#1a237e}
+.timer-task-row select{padding:10px 14px;border:2px solid #e0e0e0;border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;outline:none}
+.timer-task-row select:focus{border-color:#1a237e}
+#tsStatus{font-size:14px;font-weight:600;color:#888;margin-top:8px;letter-spacing:.3px}
+.tp{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.tpb{padding:5px 16px;border:2px solid #ddd;border-radius:16px;font-size:12px;font-weight:600;cursor:pointer;background:#fff;color:#555;transition:all .15s}
+.tpb:hover{border-color:#1a237e;color:#1a237e}
+.tpb.active{background:#1a237e;color:#fff;border-color:#1a237e;font-weight:700}
+
+/* Quick pick buttons */
+.qp-btn{padding:5px 14px;border:2px solid #e0e0e0;border-radius:14px;font-size:12px;font-weight:600;cursor:pointer;background:#fff;color:#1a237e;transition:all .15s;white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.qp-btn:hover{background:#e8eaf6;border-color:#1a237e;transform:translateY(-1px)}
+
+/* Charts */
+.chart-container{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.chart-box{background:#fafafa;border-radius:14px;padding:16px;text-align:center;border:1px solid #eee}
+.chart-box h3{font-size:15px;font-weight:700;color:#444;margin-bottom:10px}
+.chart-box canvas{max-width:100%}
+@media(max-width:740px){.chart-container{grid-template-columns:1fr}.tdsp{font-size:52px}.stats-row{grid-template-columns:repeat(2,1fr)}}
+
+/* Modal */
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.45);z-index:999;justify-content:center;align-items:center;backdrop-filter:blur(3px)}
+.modal.on{display:flex}
+.mb{background:#fff;border-radius:18px;padding:28px;width:92%;max-width:440px;box-shadow:0 12px 40px rgba(0,0,0,.2)}
+.mb h3{font-size:18px;font-weight:700;color:#0d1b66;margin-bottom:16px}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:12px;font-weight:700;color:#555;margin-bottom:4px;letter-spacing:.3px}
+.fg input,.fg textarea{width:100%;padding:10px 14px;border:2px solid #e0e0e0;border-radius:10px;font-size:14px;font-weight:500;outline:none;transition:border .2s}
+.fg input:focus,.fg textarea:focus{border-color:#1a237e}
+.fg textarea{resize:vertical;min-height:56px}
+.fg .cbg{display:flex;gap:16px;flex-wrap:wrap}
+.fg .cbg label{font-weight:600;cursor:pointer;display:flex;align-items:center;gap:4px;font-size:14px}
+.mbtns{display:flex;gap:10px;margin-top:16px}
+.mbtns button{flex:1;padding:12px;border:none;border-radius:10px;font-size:14px;cursor:pointer;font-weight:700;letter-spacing:.3px;transition:all .15s}
+.mbtns button:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.mbp{background:linear-gradient(135deg,#1a237e,#3949ab);color:#fff}
+.mbd{background:linear-gradient(135deg,#c62828,#e53935);color:#fff}
+.mbc{background:#e0e0e0;color:#555}
+</style>
+</head>
+<body>
+<div class="top-bar">
+<h1>🔥 CPA一轮冲刺</h1>
+<div class="sub">经济法 + 战略 ｜ 2倍速+笔记(效率1.5倍)</div>
+<div class="cd" id="cd">加载中...</div>
+</div>
+<div class="container">
+
+<!-- Progress Summary -->
+<div class="section" style="background:linear-gradient(135deg,#fff,#f5f6ff)">
+  <div class="progress-wrap">
+    <div style="font-size:15px;font-weight:700;white-space:nowrap;color:#0d1b66">📊 总体进度</div>
+    <div class="progress-bar"><div class="progress-fill" id="pf" style="width:14%"></div></div>
+    <div class="progress-text" id="pt">14%</div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card"><div class="num" id="sDone">3</div><div class="lb">✅ 已学完</div></div>
+    <div class="stat-card g"><div class="num" id="sHours">6.7</div><div class="lb">⏱ 已学(h有效)</div></div>
+    <div class="stat-card o"><div class="num" id="sRemain">100</div><div class="lb">⏳ 剩余(h有效)</div></div>
+    <div class="stat-card r"><div class="num" id="sTotalTimer">0</div><div class="lb">⏲ 累计计时(h)</div></div>
+  </div>
+</div>
+
+<!-- Tabs -->
+<div class="tab-bar" id="tabBar">
+  <button class="tab-btn active" data-tab="chapters">📚 章节进度</button>
+  <button class="tab-btn" data-tab="tasks">📋 今日任务</button>
+  <button class="tab-btn" data-tab="calendar">📅 打卡日历</button>
+  <button class="tab-btn" data-tab="timer">⏱ 学习计时</button>
+  <button class="tab-btn" data-tab="stats">📊 统计图表</button>
+</div>
+
+<!-- Tab: Chapters -->
+<div class="tab-content active" id="tabChapters">
+<div class="section" style="padding:16px">
+  <div style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:10px 14px;border-radius:10px;background:linear-gradient(135deg,#e8f5e9,#c8e6c9);margin-bottom:8px;font-weight:700" onclick="tc('ecoB')">
+    <span style="font-size:15px;color:#1b5e20">📕 经济法 (12章) <span id="ecoStat" style="font-size:13px;font-weight:600;color:#666"></span></span>
+    <span id="ecoA" style="font-size:14px;color:#1b5e20">▶</span>
+  </div>
+  <div id="ecoB">
+  <table class="ct">
+  <tr><th style="width:40px">序</th><th style="width:48px">章节</th><th>内容</th><th style="width:44px">原</th><th style="width:44px">有效</th><th style="width:72px">状态</th><th style="width:60px">完成日</th></tr>
+  <tr class="seco"><td>1</td><td>Ch1</td><td>法基本原理</td><td>3</td><td>2.0</td><td><button class="st-btn sd" onclick="tcCh(0)">已完成</button></td><td><input class="dt-input" value="7/5" onchange="chDt(0,this.value)" placeholder="M/D"></td></tr>
+  <tr class="seco"><td>2</td><td>Ch2</td><td>基本民事法律制度</td><td>6</td><td>4.0</td><td><button class="st-btn sd" onclick="tcCh(1)">已完成</button></td><td><input class="dt-input" value="7/10" onchange="chDt(1,this.value)" placeholder="M/D"></td></tr>
+  <tr class="seco"><td>3</td><td>Ch3</td><td>物权法律制度</td><td>11</td><td>7.33</td><td><button class="st-btn sn" onclick="tcCh(2)">未开始</button></td><td><input class="dt-input" value="" onchange="chDt(2,this.value)" placeholder="M/D"></td></tr>
+  <tr class="seco"><td>4</td><td>Ch4</td><td>合同法律制度</td><td>16.5</td><td>11.0</td><td><button class="st-btn sn" onclick="tcCh(3)">未开始</button></td><td><input class="dt-input" value="" onchange="chDt(3,this.value)" placeholder="M/D"></td></tr>
+  <tr class="seco"><td>5</td><td>Ch5</td><td>合伙企业法律制度</td><td>5.5</td><td>3.67</td><td><button class="st-btn sn" onclick="tcCh(4)">未开始</button></td><td><input class="dt-input" value="" onchange="chDt(4,this.value)" placeholder="M/D"></td></tr>
+  <tr class="seco"><td>6</td><td>Ch6</td><td>公司法律制度</td><td>13.5</td><td>9.0</td><td><button class="st-btn sn" onclick="tcCh(5)">未开始</button></td><td><input class="dt-input" value="" onchange="chDt(5,this.value)" placeholder="M/D"></td></tr>
+  <tr class="seco"><td>7</td><td>Ch7</td><td>证券法律制度</td><td>12.5</td><td>8.33</td><td><button class="st-btn sn" onclick="tcCh(6)">未开始</button></td><td><input class="dt-input" value="" onchange="chDt(6,this.value)" placeholder="M/D"></td></tr>
+  <tr class="seco"><td>8</td><td>Ch8</td><td>破产法律制度</td><td>12</td><td>8.0</td><td><button class="st-btn sn" onclick="tcCh(7)">未开始</button></td><td><input class="dt-input" value="" onchange="chDt(7,this.value)" placeholder="M/D"></td></tr>
+  <tr class="seco"><td>9</td><td>Ch9</td><td>票据与支付结算</td><td>8.5</td><td>5.67</td><td><button class="st-btn sn" onclick="tcCh(8)">未开始</button></td><td><input class="dt-input" value="" onchange="chDt(8,this.value)" placeholder="M/D"></td></tr>
+  <tr class="seco"><td>10</td><td>Ch10</td><td>国有资产管理</td><td>3</td><td>2.0</td><td><button class="st-btn sn" onclick="tcCh(9)">未开始</button></td><td><input class="dt-input" value="" onchange="chDt(9,this.value)" placeholder="M/D"></td></tr>
+  <tr class="seco"><td>11</td><td>Ch11</td><td>反垄断法律制度</td><td>3</td><td>2.0</td><td><button class="st-btn sn" onclick="tcCh(10)">未开始</button></td><td><input class="dt-input" value="" onchange="chDt(10,this.value)" placeholder="M/D"></td></tr>
+  <tr class="seco"><td>12</td><td>Ch12</td><td>涉外经济法律制度</td><td>3</td><td>2.0</td><td><button class="st-btn sn" onclick="tcCh(11)">未开始</button></td><td><input class="dt-input" value="" onchange="chDt(11,this.value)" placeholder="M/D"></td></tr>
+  </table></div>
+  
+  <div style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:10px 14px;border-radius:10px;background:linear-gradient(135deg,#fff8e1,#ffecb3);margin:10px 0 8px;font-weight:700" onclick="tc('stratB')">
+    <span style="font-size:15px;color:#bf360c">📘 战略 (10项) <span id="stratStat" style="font-size:13px;font-weight:600;color:#666"></span></span>
+    <span id="stratA" style="font-size:14px;color:#bf360c">▶</span>
+  </div>
+  <div id="stratB">
+  <table class="ct">
+  <tr><th style="width:40px">序</th><th style="width:48px">章节</th><th>内容</th><th style="width:44px">原</th><th style="width:44px">有效</th><th style="width:72px">状态</th><th style="width:60px">完成日</th></tr>
+  <tr class="sstr"><td>1</td><td>备考</td><td>备考指南</td><td>1.09</td><td>0.73</td><td><button class="st-btn sd" onclick="tcCh(12)">已完成</button></td><td><input class="dt-input" value="7/10" onchange="chDt(12,this.value)" placeholder="M/D"></td></tr>
+  <tr class="sstr"><td>2</td><td>Ch1</td><td>战略与战略管理概述</td><td>7.32</td><td>4.88</td><td><button class="st-btn sn" onclick="tcCh(13)">未开始</button></td><td><input class="dt-input" value="" onchange="chDt(13,this.value)" placeholder="M/D"></td></tr>
+  <tr class="sstr"><td>3</td><td>Ch2</td><td>战略分析</td><td>10.57</td><td>7.05</td><td><button class="st-btn sn" onclick="tcCh(14)">未开始</button></td><td><input class="dt-input" value="" onchange="chDt(14,this.value)" placeholder="M/D"></td></tr>
+  <tr class="sstr"><td>4</td><td>更新</td><td>教材变化专题</td><td>4.35</td><td>2.90</td><td><button class="st-btn sn" onclick="tcCh(15)">未开始</button></td><td><input class="dt-input" value="" onchange="chDt(15,this.value)" placeholder="M/D"></td></tr>
+  <tr class="sstr"><td>5</td><td>Ch3</td><td>战略选择</td><td>16.19</td><td>10.80</td><td><button class="st-btn sn" onclick="tcCh(16)">未开始</button></td><td><input class="dt-input" value="" onchange="chDt(16,this.value)" placeholder="M/D"></td></tr>
+  <tr class="sstr"><td>6</td><td>Ch4</td><td>战略实施</td><td>8.67</td><td>5.78</td><td><button class="st-btn sn" onclick="tcCh(17)">未开始</button></td><td><input class="dt-input" value="" onchange="chDt(17,this.value)" placeholder="M/D"></td></tr>
+  <tr class="sstr"><td>7</td><td>Ch5</td><td>公司治理</td><td>3.97</td><td>2.64</td><td><button class="st-btn sn" onclick="tcCh(18)">未开始</button></td><td><input class="dt-input" value="" onchange="chDt(18,this.value)" placeholder="M/D"></td></tr>
+  <tr class="sstr"><td>8</td><td>Ch6</td><td>风险与风险管理概述</td><td>0.94</td><td>0.62</td><td><button class="st-btn sn" onclick="tcCh(19)">未开始</button></td><td><input class="dt-input" value="" onchange="chDt(19,this.value)" placeholder="M/D"></td></tr>
+  <tr class="sstr"><td>9</td><td>Ch7</td><td>风管流程体系与方法</td><td>5.22</td><td>3.48</td><td><button class="st-btn sn" onclick="tcCh(20)">未开始</button></td><td><input class="dt-input" value="" onchange="chDt(20,this.value)" placeholder="M/D"></td></tr>
+  <tr class="sstr"><td>10</td><td>Ch8</td><td>企业主要风险与应对</td><td>3.20</td><td>2.13</td><td><button class="st-btn sn" onclick="tcCh(21)">未开始</button></td><td><input class="dt-input" value="" onchange="chDt(21,this.value)" placeholder="M/D"></td></tr>
+  </table></div>
+</div></div>
+
+<!-- Tab: Tasks -->
+<div class="tab-content" id="tabTasks">
+<div class="section">
+  <h2>📋 今日任务清单</h2>
+  <div class="task-input-row">
+    <input type="text" id="taskInput" placeholder="输入任务内容...">
+    <select id="taskChapter"><option value="">关联章节</option></select>
+    <button onclick="addTask()">➕ 添加任务</button>
+  </div>
+  <div id="taskList"><p style="color:#999;font-size:14px;font-weight:500;text-align:center;padding:30px">还没有任务，添加一个吧！</p></div>
+</div>
+<div class="section">
+  <h2>📋 历史任务</h2>
+  <div id="historyTasks"><p style="color:#999;font-size:14px;font-weight:500;text-align:center;padding:20px">暂无历史任务</p></div>
+</div></div>
+
+<!-- Tab: Calendar -->
+<div class="tab-content" id="tabCalendar">
+<div class="section">
+  <h2>📅 7月15日 → 7月29日 打卡日历</h2>
+  <div class="dg" id="dayGrid"></div>
+</div></div>
+
+<!-- Tab: Timer -->
+<div class="tab-content" id="tabTimer">
+<div class="section ts">
+  <h2>⏱ 学习计时器</h2>
+  <div class="timer-task-row">
+    <div>
+      <input type="text" id="timerTaskName" placeholder="任务名称(如: 学物权法律Ch3)">
+      <select id="timerChapter"><option value="">关联章节(可选)</option></select>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;font-size:12px" id="taskQuickPick">
+      <span style="color:#888;font-weight:600;line-height:28px">📋 今日任务:</span>
+    </div>
+  </div>
+  <div class="tm" id="timerModes">
+    <button class="tmb active" data-mode="stopwatch">⏱ 正计时</button>
+    <button class="tmb" data-mode="countdown">⏰ 倒计时</button>
+    <button class="tmb" data-mode="pomodoro">🍅 番茄钟</button>
+  </div>
+  <div class="ti" id="countdownIn" style="display:none">
+    <label>设置:</label><input type="number" id="cdH" value="0" min="0" style="width:50px"><label>h</label>
+    <input type="number" id="cdM" value="25" min="0" max="59" style="width:50px"><label>m</label>
+    <input type="number" id="cdS" value="0" min="0" max="59" style="width:50px"><label>s</label>
+    <div class="tp"><button class="tpb" data-m="5">5分</button><button class="tpb active" data-m="25">25分</button><button class="tpb" data-m="30">30分</button><button class="tpb" data-m="45">45分</button><button class="tpb" data-m="60">60分</button></div>
+  </div>
+  <div class="ti" id="pomodoroIn" style="display:none">
+    <span style="font-size:14px;font-weight:600;color:#555">工作 25min ｜ 休息 5min</span>
+    <span id="pomoRd" style="font-size:14px;font-weight:700;color:#1a237e;margin-left:10px">第 0 轮</span>
+  </div>
+  <div class="tdsp" id="tdsp">00:00:00</div>
+  <div id="tsStatus">点击开始学习</div>
+  <div class="tc">
+    <button class="tbtn st" id="startBtn">▶ 开始</button>
+    <button class="tbtn re" id="resetBtn">↺ 重置</button>
+  </div>
+</div></div>
+
+<!-- Tab: Stats -->
+<div class="tab-content" id="tabStats">
+<div class="section">
+  <h2>📊 学习统计</h2>
+  <div class="chart-container">
+    <div class="chart-box"><h3>🍩 各章节学习时长分布</h3><canvas id="pieChart" height="220"></canvas></div>
+    <div class="chart-box"><h3>📈 每日学习时长趋势</h3><canvas id="lineChart" height="220"></canvas></div>
+  </div>
+</div>
+<div class="section">
+  <h2>📋 计时记录明细</h2>
+  <div id="timerLog"><p style="color:#999;font-size:14px;font-weight:500;text-align:center;padding:20px">暂无计时记录</p></div>
+</div></div>
+
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+<div class="mb">
+<h3 id="mTitle">记录学习</h3>
+<div class="fg"><label>日期</label><input type="date" id="mDate" readonly></div>
+<div class="fg"><label>学习科目</label><div class="cbg">
+<label><input type="checkbox" id="mEco"> 经济法</label>
+<label><input type="checkbox" id="mStrat"> 战略</label>
+</div></div>
+<div class="fg"><label>学习内容(章节)</label><input type="text" id="mContent" placeholder="如: Ch3物权法律"></div>
+<div class="fg"><label>学习时长(h)</label><input type="number" id="mHours" step="0.1" min="0" max="16" placeholder="如 8"></div>
+<div class="fg"><label>备注</label><textarea id="mNote" placeholder="收获、困难点..."></textarea></div>
+<div class="mbtns">
+<button class="mbc" onclick="cm()">取消</button>
+<button class="mbd" id="mDel" style="display:none" onclick="delR()">删除</button>
+<button class="mbp" onclick="svR()">保存打卡</button>
+</div></div></div>
+
+<script>
+var CK="cpa_ch_v3",DK="cpa_dv_v3",TK="cpa_tk_v3",TSK="cpa_tsk_v3";
+var chData=JSON.parse(localStorage.getItem(CK))||[
+  {s:"eco",ch:"Ch1",nm:"法基本原理",orig:3,eff:2.0,st:"done",dt:"7/5"},
+  {s:"eco",ch:"Ch2",nm:"基本民事法律制度",orig:6,eff:4.0,st:"done",dt:"7/10"},
+  {s:"eco",ch:"Ch3",nm:"物权法律制度",orig:11,eff:7.33,st:"new",dt:""},
+  {s:"eco",ch:"Ch4",nm:"合同法律制度",orig:16.5,eff:11.0,st:"new",dt:""},
+  {s:"eco",ch:"Ch5",nm:"合伙企业法律制度",orig:5.5,eff:3.67,st:"new",dt:""},
+  {s:"eco",ch:"Ch6",nm:"公司法律制度",orig:13.5,eff:9.0,st:"new",dt:""},
+  {s:"eco",ch:"Ch7",nm:"证券法律制度",orig:12.5,eff:8.33,st:"new",dt:""},
+  {s:"eco",ch:"Ch8",nm:"破产法律制度",orig:12,eff:8.0,st:"new",dt:""},
+  {s:"eco",ch:"Ch9",nm:"票据与支付结算",orig:8.5,eff:5.67,st:"new",dt:""},
+  {s:"eco",ch:"Ch10",nm:"国有资产管理",orig:3,eff:2.0,st:"new",dt:""},
+  {s:"eco",ch:"Ch11",nm:"反垄断法律制度",orig:3,eff:2.0,st:"new",dt:""},
+  {s:"eco",ch:"Ch12",nm:"涉外经济法律制度",orig:3,eff:2.0,st:"new",dt:""},
+  {s:"strat",ch:"备考",nm:"备考指南",orig:1.09,eff:0.73,st:"done",dt:"7/10"},
+  {s:"strat",ch:"Ch1",nm:"战略与战略管理概述",orig:7.32,eff:4.88,st:"new",dt:""},
+  {s:"strat",ch:"Ch2",nm:"战略分析",orig:10.57,eff:7.05,st:"new",dt:""},
+  {s:"strat",ch:"更新",nm:"教材变化专题",orig:4.35,eff:2.90,st:"new",dt:""},
+  {s:"strat",ch:"Ch3",nm:"战略选择",orig:16.19,eff:10.80,st:"new",dt:""},
+  {s:"strat",ch:"Ch4",nm:"战略实施",orig:8.67,eff:5.78,st:"new",dt:""},
+  {s:"strat",ch:"Ch5",nm:"公司治理",orig:3.97,eff:2.64,st:"new",dt:""},
+  {s:"strat",ch:"Ch6",nm:"风险与风险管理概述",orig:0.94,eff:0.62,st:"new",dt:""},
+  {s:"strat",ch:"Ch7",nm:"风管流程体系与方法",orig:5.22,eff:3.48,st:"new",dt:""},
+  {s:"strat",ch:"Ch8",nm:"企业主要风险与应对",orig:3.20,eff:2.13,st:"new",dt:""}
+];
+var daily=JSON.parse(localStorage.getItem(DK))||{};
+var timerSessions=JSON.parse(localStorage.getItem(TK))||[];
+var tasks=JSON.parse(localStorage.getItem(TSK))||[];
+var WN=["日","一","二","三","四","五","六"];
+
+function sCK(){localStorage.setItem(CK,JSON.stringify(chData))}
+function sDK(){localStorage.setItem(DK,JSON.stringify(daily))}
+function sTK(){localStorage.setItem(TK,JSON.stringify(timerSessions))}
+function sTSK(){localStorage.setItem(TSK,JSON.stringify(tasks))}
+
+function tc(id){
+  var b=document.getElementById(id),a=document.getElementById((id=='ecoB'?'eco':'strat')+'A');
+  if(b.style.display==='none'){b.style.display='';a.textContent='▼'}
+  else{b.style.display='none';a.textContent='▶'}
+}
+function tcCh(i){
+  var c=chData[i];
+  if(c.st=="done")c.st="new";else if(c.st=="new")c.st="ing";else if(c.st=="ing")c.st="done";
+  sCK();upAll();
+}
+function chDt(i,v){chData[i].dt=v;sCK()}
+
+function cntdwn(){
+  var e=new Date(2026,7,29),t=new Date();t.setHours(0,0,0,0);
+  return Math.ceil((e-t)/86400000)+" 天";
+}
+
+function popSel(){
+  var s1=document.getElementById('taskChapter'),s2=document.getElementById('timerChapter');
+  var o='<option value="">关联章节</option>';
+  chData.forEach(function(c,i){o+='<option value="'+i+'">'+(c.s=='eco'?'[经]':'[战]')+c.ch+' '+c.nm+'</option>'});
+  s1.innerHTML=o;s2.innerHTML=o.replace('关联章节','关联章节(可选)');
+}
+
+function addTask(){
+  var inp=document.getElementById('taskInput'),t=inp.value.trim();if(!t)return;
+  var ch=document.getElementById('taskChapter').value;
+  tasks.unshift({id:Date.now(),date:new Date().toISOString().slice(0,10),text:t,done:false,ch:ch});
+  sTSK();inp.value='';renderTasks();
+}
+function toggleTask(id){
+  for(var i=0;i<tasks.length;i++){if(tasks[i].id==id){tasks[i].done=!tasks[i].done;break}}
+  sTSK();renderTasks();
+}
+function delTask(id){tasks=tasks.filter(function(t){return t.id!=id});sTSK();renderTasks()}
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+function refreshTaskQuickPick(){
+  var el=document.getElementById('taskQuickPick');
+  if(!el)return;
+  var today=new Date().toISOString().slice(0,10);
+  var td=tasks.filter(function(t){return t.date==today&&!t.done});
+  if(td.length==0){
+    el.innerHTML='<span style="color:#bbb;font-weight:500;line-height:28px">📋 今日任务: 暂无未完成任务</span>';
+    return;
+  }
+  var h='<span style="color:#888;font-weight:600;line-height:28px">📋 快速选:</span>';
+  td.forEach(function(t){
+    var ci='';if(t.ch!==''&&t.ch!==null&&t.ch!==undefined){var c=chData[parseInt(t.ch)];if(c)ci=c.ch}
+    var label=t.text.length>14?t.text.slice(0,14)+'...':t.text;
+    h+='<button class="qp-btn" onclick="pickTask('+t.id+')" title="'+esc(t.text)+'">'+esc(label)+(ci?' ['+ci+']':'')+'</button>';
+  });
+  el.innerHTML=h;
+}
+
+function pickTask(id){
+  for(var i=0;i<tasks.length;i++){
+    if(tasks[i].id==id){
+      document.getElementById('timerTaskName').value=tasks[i].text;
+      if(tasks[i].ch!==''&&tasks[i].ch!==null&&tasks[i].ch!==undefined){
+        document.getElementById('timerChapter').value=tasks[i].ch;
+      } else {
+        document.getElementById('timerChapter').value='';
+      }
+      break;
+    }
+  }
+}
+
+function renderTasks(){
+  var today=new Date().toISOString().slice(0,10);
+  var td=tasks.filter(function(t){return t.date==today}),od=tasks.filter(function(t){return t.date!=today});
+  var el=document.getElementById('taskList');
+  if(td.length==0)el.innerHTML='<p style="color:#999;font-size:14px;font-weight:500;text-align:center;padding:30px">今天还没有任务，添加吧！</p>';
+  else{
+    var h='<ul class="task-list">';
+    td.forEach(function(t){
+      var ci='';if(t.ch!==''&&t.ch!==null&&t.ch!==undefined){var c=chData[parseInt(t.ch)];if(c)ci='<span class="tag '+(c.s=='eco'?'tag-eco':'tag-strat')+'">'+c.ch+'</span>'}
+      h+='<li class="task-item'+(t.done?' done':'')+'"><input type="checkbox" class="cb" '+(t.done?'checked':'')+' onchange="toggleTask('+t.id+')"><span class="task-text" style="font-weight:600">'+esc(t.text)+'</span> '+ci+' <button class="del-btn" onclick="delTask('+t.id+')">×</button></li>';
+    });
+    h+='</ul>';el.innerHTML=h;
+  }
+  var el2=document.getElementById('historyTasks');
+  if(od.length==0)el2.innerHTML='<p style="color:#999;font-size:14px;font-weight:500;text-align:center;padding:20px">暂无历史任务</p>';
+  else{
+    var dm={};od.forEach(function(t){if(!dm[t.date])dm[t.date]=[];dm[t.date].push(t)});
+    var sk=Object.keys(dm).sort().reverse(),h2='';
+    sk.forEach(function(d){
+      h2+='<div class="task-date-group"><div class="date-label">'+d.slice(5)+' ('+WN[new Date(d).getDay()]+')</div><ul class="task-list">';
+      dm[d].forEach(function(t){
+        var ci='';if(t.ch!==''&&t.ch!==null&&t.ch!==undefined){var c=chData[parseInt(t.ch)];if(c)ci='<span class="tag '+(c.s=='eco'?'tag-eco':'tag-strat')+'">'+c.ch+'</span>'}
+        h2+='<li class="task-item'+(t.done?' done':'')+'"><input type="checkbox" class="cb" '+(t.done?'checked':'')+' onchange="toggleTask('+t.id+')"><span class="task-text" style="font-weight:600">'+esc(t.text)+'</span> '+ci+' <button class="del-btn" onclick="delTask('+t.id+')">×</button></li>';
+      });
+      h2+='</ul></div>';
+    });
+    el2.innerHTML=h2;
+  }
+}
+
+function renderCal(){
+  var grid=document.getElementById('dayGrid'),today=new Date().toISOString().slice(0,10);
+  grid.innerHTML='';
+  for(var i=0;i<15;i++){
+    var d=new Date(2026,6,15+i),ds=d.toISOString().slice(0,10),has=daily[ds];
+    var dc=document.createElement('div');dc.className='dc';if(ds==today)dc.classList.add('td');if(has)dc.classList.add('dn');
+    var sm='';
+    if(has){var p=[];if(has.sb&&has.sb.indexOf('eco')>=0)p.push('📕');if(has.sb&&has.sb.indexOf('strat')>=0)p.push('📘');if(has.h)p.push(has.h+'h');sm=p.join(' ')}else{sm='<span style="color:#bbb;font-weight:500">待打卡</span>'}
+    dc.innerHTML='<div class="ck">'+(has?'✅':'')+'</div><div class="d">'+(d.getMonth()+1)+'/'+d.getDate()+'</div><div class="w">'+WN[d.getDay()]+'</div><div class="sm">'+sm+'</div>';
+    dc.onclick=function(ds2){return function(){om(ds2)}}(ds);
+    grid.appendChild(dc);
+  }
+}
+
+var curD=null;
+function om(ds){
+  curD=ds;var d=new Date(+ds.slice(0,4),+ds.slice(5,7)-1,+ds.slice(8,10));
+  document.getElementById('mTitle').textContent=(d.getMonth()+1)+'/'+d.getDate()+' ('+WN[d.getDay()]+') 学习记录';
+  document.getElementById('mDate').value=ds;
+  var r=daily[ds];
+  document.getElementById('mEco').checked=r?(r.sb||[]).indexOf('eco')>=0:false;
+  document.getElementById('mStrat').checked=r?(r.sb||[]).indexOf('strat')>=0:false;
+  document.getElementById('mContent').value=r?(r.c||''):'';document.getElementById('mHours').value=r?(r.h||''):'';
+  document.getElementById('mNote').value=r?(r.n||''):'';document.getElementById('mDel').style.display=r?'block':'none';
+  document.getElementById('modal').classList.add('on');
+}
+function cm(){document.getElementById('modal').classList.remove('on')}
+function svR(){
+  if(!curD)return;
+  var sb=[];if(document.getElementById('mEco').checked)sb.push('eco');if(document.getElementById('mStrat').checked)sb.push('strat');
+  daily[curD]={sb:sb,c:document.getElementById('mContent').value,h:document.getElementById('mHours').value||'0',n:document.getElementById('mNote').value};
+  sDK();cm();upAll();
+}
+function delR(){if(!curD||!confirm('确定删除?'))return;delete daily[curD];sDK();cm();upAll()}
+
+var tmrMode='stopwatch',tmrState='stopped',tmrSec=0,tmrInt=null,pomoRd=0,pomoPh='work';
+function updDsp(){
+  var h=Math.floor(tmrSec/3600),m=Math.floor((tmrSec%3600)/60),s=tmrSec%60;
+  document.getElementById('tdsp').textContent=(h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+}
+function tmrTick(){
+  if(tmrMode=='stopwatch'){tmrSec++;updDsp()}
+  else if(tmrMode=='countdown'||tmrMode=='pomodoro'){
+    if(tmrSec<=0){
+      clearInterval(tmrInt);tmrState='stopped';
+      document.getElementById('startBtn').textContent='▶ 开始';
+      document.getElementById('tsStatus').textContent='⏰ 时间到！';
+      saveSession();
+      if(tmrMode=='pomodoro'){
+        if(pomoPh=='work'){pomoPh='break';tmrSec=300;setPomo();}
+        else{pomoPh='work';pomoRd++;tmrSec=1500;setPomo();}
+        if(tmrState=='stopped'){tmrState='running';document.getElementById('startBtn').textContent='⏸ 暂停';tmrInt=setInterval(tmrTick,1000);}
+      }
+      return;
+    }
+    tmrSec--;updDsp();
+  }
+}
+function saveSession(){
+  var tn=document.getElementById('timerTaskName').value.trim();
+  if(!tn)return;
+  var ch=document.getElementById('timerChapter').value;
+  timerSessions.push({date:new Date().toISOString().slice(0,10),task:tn,ch:ch,duration:tmrSec,ts:Date.now()});
+  sTK();renderLog();renderCharts();refreshTaskQuickPick();
+}
+function startTmr(){
+  if(tmrState=='running'){clearInterval(tmrInt);tmrState='paused';document.getElementById('startBtn').textContent='▶ 继续';document.getElementById('tsStatus').textContent='⏸ 已暂停';return;}
+  if(tmrMode=='countdown'&&tmrState=='stopped'&&tmrSec==0){
+    tmrSec=parseInt(document.getElementById('cdH').value||0)*3600+parseInt(document.getElementById('cdM').value||0)*60+parseInt(document.getElementById('cdS').value||0);
+    if(tmrSec<=0){alert('请设置时间');return}updDsp();
+  }
+  tmrState='running';document.getElementById('startBtn').textContent='⏸ 暂停';document.getElementById('tsStatus').textContent='🔥 学习中...';
+  tmrInt=setInterval(tmrTick,1000);
+}
+function resetTmr(){
+  clearInterval(tmrInt);tmrState='stopped';
+  if(tmrMode=='stopwatch'){tmrSec=0;document.getElementById('tsStatus').textContent='点击开始学习'}
+  else if(tmrMode=='countdown'){tmrSec=getCdS();document.getElementById('tsStatus').textContent='设置时间后点击开始'}
+  else if(tmrMode=='pomodoro'){tmrSec=1500;pomoRd=0;pomoPh='work';setPomo();document.getElementById('tsStatus').textContent='🍅 工作25min'}
+  document.getElementById('startBtn').textContent='▶ 开始';updDsp();
+}
+function getCdS(){return parseInt(document.getElementById('cdH').value||0)*3600+parseInt(document.getElementById('cdM').value||0)*60+parseInt(document.getElementById('cdS').value||0)}
+function setPomo(){document.getElementById('pomoRd').textContent='第 '+pomoRd+' 轮'+(pomoPh=='break'?' (休息)':'');updDsp()}
+
+document.getElementById('timerModes').addEventListener('click',function(e){
+  var b=e.target.closest('.tmb');if(!b)return;
+  document.querySelectorAll('.tmb').forEach(function(x){x.classList.remove('active')});
+  b.classList.add('active');tmrMode=b.dataset.mode;
+  clearInterval(tmrInt);tmrState='stopped';document.getElementById('startBtn').textContent='▶ 开始';
+  document.getElementById('countdownIn').style.display=tmrMode=='countdown'?'flex':'none';
+  document.getElementById('pomodoroIn').style.display=tmrMode=='pomodoro'?'flex':'none';
+  if(tmrMode=='stopwatch'){tmrSec=0;document.getElementById('tsStatus').textContent='点击开始学习'}
+  else if(tmrMode=='countdown'){tmrSec=getCdS();document.getElementById('tsStatus').textContent='设置时间后点击开始'}
+  else if(tmrMode=='pomodoro'){tmrSec=1500;pomoRd=0;pomoPh='work';setPomo();document.getElementById('tsStatus').textContent='🍅 工作25min'}
+  updDsp();
+});
+document.getElementById('startBtn').onclick=startTmr;
+document.getElementById('resetBtn').onclick=resetTmr;
+document.querySelectorAll('.tpb').forEach(function(b){
+  b.onclick=function(){
+    document.querySelectorAll('.tpb').forEach(function(x){x.classList.remove('active')});
+    b.classList.add('active');var m=parseInt(b.dataset.m);
+    document.getElementById('cdH').value=Math.floor(m/60);document.getElementById('cdM').value=m%60;document.getElementById('cdS').value=0;
+    if(tmrState=='stopped'&&tmrMode=='countdown'){tmrSec=getCdS();updDsp()}
+  }
+});
+
+function renderLog(){
+  var el=document.getElementById('timerLog');
+  if(timerSessions.length==0){el.innerHTML='<p style="color:#999;font-size:14px;font-weight:500;text-align:center;padding:20px">暂无计时记录</p>';return}
+  var h='<div style="max-height:350px;overflow-y:auto"><table style="width:100%;font-size:13px;border-collapse:collapse"><tr style="background:#0d1b66;color:#fff"><th style="padding:8px 6px;font-weight:700">日期</th><th style="font-weight:700">任务</th><th style="font-weight:700">章节</th><th style="font-weight:700">时长</th></tr>';
+  timerSessions.slice().sort(function(a,b){return b.ts-a.ts}).forEach(function(s){
+    var dur=Math.floor(s.duration/60)+'min',ch='';
+    if(s.ch!==''&&s.ch!==null&&s.ch!==undefined){var c=chData[parseInt(s.ch)];if(c)ch=c.ch}
+    h+='<tr style="border-bottom:1px solid #f0f0f0"><td style="padding:7px 6px;text-align:center;font-weight:500">'+s.date.slice(5)+'</td><td style="padding:7px 6px;font-weight:600">'+esc(s.task)+'</td><td style="text-align:center;font-weight:500">'+ch+'</td><td style="text-align:center;font-weight:600">'+dur+'</td></tr>';
+  });
+  h+='</table></div>';el.innerHTML=h;
+}
+
+function renderCharts(){
+  if(timerSessions.length==0){
+    ['pieChart','lineChart'].forEach(function(id){
+      var c=document.getElementById(id),ctx=c.getContext('2d');
+      c.width=Math.min(c.parentElement.clientWidth-24,360);c.height=220;
+      ctx.clearRect(0,0,c.width,c.height);
+      ctx.font='16px Arial';ctx.fillStyle='#bbb';ctx.textAlign='center';ctx.fillText('暂无数据',c.width/2,c.height/2);
+    });
+    return;
+  }
+  drawPie();drawLine();
+}
+
+function drawPie(){
+  var c=document.getElementById('pieChart'),ctx=c.getContext('2d');
+  var w=c.width=Math.min(c.parentElement.clientWidth-24,360),h=c.height=220,r=Math.min(w,h)*0.38;
+  ctx.clearRect(0,0,w,h);
+  var chMin={},total=0;
+  timerSessions.forEach(function(s){var key=s.ch!==''&&s.ch!==null&&s.ch!==undefined?parseInt(s.ch):'other';chMin[key]=(chMin[key]||0)+s.duration;total+=s.duration});
+  if(total==0){ctx.fillStyle='#bbb';ctx.textAlign='center';ctx.fillText('暂无数据',w/2,h/2);return}
+  var colors=['#2e7d32','#e65100','#1565c0','#6a1b9a','#00838f','#c62828','#f57f17','#558b2f','#4e342e','#37474f','#78909c','#8d6e63'];
+  var cx=w*0.38,cy=h/2,start=0,keys=Object.keys(chMin);
+  keys.forEach(function(key,i){
+    var pct=chMin[key]/total,end=start+pct*Math.PI*2;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,start,end);ctx.closePath();
+    ctx.fillStyle=colors[i%colors.length];ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+    var mid=start+pct*Math.PI,lx=cx+Math.cos(mid)*(r*1.3),ly=cy+Math.sin(mid)*(r*1.3);
+    ctx.fillStyle='#444';ctx.font='bold 11px Arial';ctx.textAlign='center';
+    ctx.fillText((key=='other'?'其他':(chData[parseInt(key)]||{ch:''}).ch)+' '+(pct*100).toFixed(0)+'%',lx,ly);
+    start=end;
+  });
+  ctx.fillStyle='#0d1b66';ctx.font='bold 14px Arial';ctx.textAlign='center';
+  ctx.fillText('共 '+(total/60).toFixed(0)+' min',cx,cy+5);
+}
+
+function drawLine(){
+  var c=document.getElementById('lineChart'),ctx=c.getContext('2d');
+  var w=c.width=Math.min(c.parentElement.clientWidth-24,360),h=c.height=220,pad={t:24,b:28,l:36,r:12};
+  var cw=w-pad.l-pad.r,ch=h-pad.t-pad.b;
+  ctx.clearRect(0,0,w,h);
+  ctx.strokeStyle='#e8eaf6';ctx.lineWidth=1.5;
+  for(var i=0;i<5;i++){ctx.beginPath();ctx.moveTo(pad.l,pad.t+ch/4*i);ctx.lineTo(w-pad.r,pad.t+ch/4*i);ctx.stroke()}
+  var dayMin={};
+  timerSessions.forEach(function(s){dayMin[s.date]=(dayMin[s.date]||0)+s.duration/60});
+  var dates=Object.keys(dayMin).sort();
+  if(dates.length==0){ctx.fillStyle='#bbb';ctx.textAlign='center';ctx.fillText('暂无数据',w/2,h/2);return}
+  var maxVal=Math.max.apply(null,dates.map(function(d){return dayMin[d]}))*1.15||1;
+  ctx.fillStyle='#999';ctx.font='bold 10px Arial';ctx.textAlign='right';
+  for(var i=0;i<5;i++)ctx.fillText((maxVal/4*(4-i)).toFixed(1),pad.l-5,pad.t+ch/4*i+4);
+  var pts=[];
+  dates.forEach(function(d,i){
+    var x=pad.l+cw/(dates.length-1||1)*i,y=pad.t+ch-(dayMin[d]/maxVal)*ch;
+    pts.push({x:x,y:y,val:dayMin[d],date:d});
+  });
+  // Area fill
+  ctx.beginPath();ctx.moveTo(pts[0].x,pad.t+ch);
+  pts.forEach(function(p){ctx.lineTo(p.x,p.y)});
+  ctx.lineTo(pts[pts.length-1].x,pad.t+ch);ctx.closePath();
+  var grad=ctx.createLinearGradient(0,pad.t,0,pad.t+ch);
+  grad.addColorStop(0,'rgba(26,35,126,.18)');grad.addColorStop(1,'rgba(26,35,126,.02)');
+  ctx.fillStyle=grad;ctx.fill();
+  // Line
+  ctx.beginPath();ctx.strokeStyle='#1a237e';ctx.lineWidth=3;ctx.lineJoin='round';
+  pts.forEach(function(p,i){if(i==0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y)});ctx.stroke();
+  pts.forEach(function(p){
+    ctx.beginPath();ctx.arc(p.x,p.y,5,0,Math.PI*2);ctx.fillStyle='#1a237e';ctx.fill();
+    ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle='#222';ctx.font='bold 11px Arial';ctx.textAlign='center';
+    ctx.fillText(p.val.toFixed(1),p.x,p.y-12);
+    ctx.fillStyle='#666';ctx.font='bold 9px Arial';ctx.fillText(p.date.slice(5),p.x,pad.t+ch+16);
+  });
+}
+
+function upAll(){
+  var total=chData.length,done=chData.filter(function(c){return c.st=='done'}).length,doneEff=0,totalEff=0;
+  chData.forEach(function(c){totalEff+=c.eff;if(c.st=='done')doneEff+=c.eff});
+  var pct=(done/total*100).toFixed(0);
+  document.getElementById('pf').style.width=pct+'%';document.getElementById('pt').textContent=pct+'%';
+  document.getElementById('sDone').textContent=done+'/'+total;document.getElementById('sHours').textContent=doneEff.toFixed(1);
+  document.getElementById('sRemain').textContent=(totalEff-doneEff).toFixed(0);
+  document.getElementById('sTotalTimer').textContent=(timerSessions.reduce(function(a,s){return a+s.duration},0)/3600).toFixed(1);
+  document.getElementById('cd').textContent=cntdwn();
+  var eD=chData.slice(0,12).filter(function(c){return c.st=='done'}).length;
+  document.getElementById('ecoStat').textContent='('+eD+'/12 已完成)';
+  document.getElementById('stratStat').textContent='('+chData.slice(12).filter(function(c){return c.st=='done'}).length+'/10 已完成)';
+  var btns=document.querySelectorAll('.ct .st-btn');
+  for(var i=0;i<btns.length;i++){
+    var st=chData[i].st;btns[i].className='st-btn '+(st=='done'?'sd':st=='ing'?'si':'sn');
+    btns[i].textContent=st=='done'?'已完成':st=='ing'?'进行中':'未开始';
+  }
+  var ins=document.querySelectorAll('.ct .dt-input');
+  for(var i=0;i<ins.length;i++){ins[i].value=chData[i].dt||''}
+  renderCal();renderTasks();refreshTaskQuickPick();renderLog();renderCharts();
+}
+
+document.getElementById('tabBar').addEventListener('click',function(e){
+  var b=e.target.closest('.tab-btn');if(!b)return;
+  document.querySelectorAll('.tab-btn').forEach(function(x){x.classList.remove('active')});b.classList.add('active');
+  document.querySelectorAll('.tab-content').forEach(function(t){t.classList.remove('active')});
+  document.getElementById('tab'+b.dataset.tab.charAt(0).toUpperCase()+b.dataset.tab.slice(1)).classList.add('active');
+  if(b.dataset.tab=='stats')setTimeout(renderCharts,100);
+});
+
+popSel();upAll();
+document.getElementById('ecoB').style.display='none';document.getElementById('stratB').style.display='none';
+</script>
+</body>
+</html>
